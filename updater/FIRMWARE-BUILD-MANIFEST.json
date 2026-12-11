@@ -1,0 +1,29 @@
+{
+  "release": "v2.8.3.65961e2",
+  "commit": "65961e2cd524f1746e855357c1991a9d3f639892",
+  "protobuf_commit": "ae43c7cec224edf58fda36c9611ff4781d59041a",
+  "environment": "station-g2",
+  "power_cap_dbm": 22,
+  "source_changes": [
+    "variants/esp32s3/station-g2/variant.h"
+  ],
+  "source_patch_sha256": "e749151a9cc49c0a5707e4a8e5e93d22a9f103c0534a58409377216931a924b6",
+  "fixed_position_correction": "upstream",
+  "build_exit": 0,
+  "finished_utc": "2026-12-04T22:44:51.293320+00:00",
+  "artifacts": {
+    "firmware-station-g2-2.8.3.65961e2-22dbm.bin": {
+      "bytes": 2315520,
+      "sha256": "225381f7d1fd94e8eb4254b0045fc2dbda265401a9af66bd7c04080997133762"
+    },
+    "firmware-station-g2-2.8.3.65961e2-22dbm.elf": {
+      "bytes": 48916096,
+      "sha256": "02e9f7f4261d11d73b64b1208f5d5f0d372e6e293265241c6a009472dd9a635c"
+    },
+    "partitions.bin": {
+      "bytes": 3072,
+      "sha256": "bd0f7954aca2ef7d925ee21aaa1f3dc8822d1d6ce5cbbd26a135e5886bfff6ce"
+    }
+  },
+  "device_operations": 0
+}

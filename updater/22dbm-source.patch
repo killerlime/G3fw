@@ -1,0 +1,13 @@
+diff --git a/variants/esp32s3/station-g2/variant.h b/variants/esp32s3/station-g2/variant.h
+index fdd7c28..72a4562 100755
+--- a/variants/esp32s3/station-g2/variant.h
++++ b/variants/esp32s3/station-g2/variant.h
+@@ -7,7 +7,7 @@ Board Information: https://wiki.uniteng.com/en/meshtastic/station-g2
+ #ifdef USE_SX1262
+ // Ensure the PA does not exceed the saturation output power. More
+ // Info:https://wiki.uniteng.com/en/meshtastic/station-g2#summary-for-lora-power-amplifier-conduction-test
+-#define SX126X_MAX_POWER 19
++#define SX126X_MAX_POWER 22
+ #endif
+ 
+ // Enable Traffic Management Module for Station G2

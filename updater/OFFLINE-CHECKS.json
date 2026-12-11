@@ -1,0 +1,33 @@
+{
+  "image_sha256": "225381f7d1fd94e8eb4254b0045fc2dbda265401a9af66bd7c04080997133762",
+  "image_bytes": 2315520,
+  "saved_device_checks": [
+    {
+      "layout": true,
+      "existing_integrity": true,
+      "target_marker": true,
+      "application_descriptor": "esp-idf: v4.4.7 38eeba213a"
+    },
+    {
+      "layout": true,
+      "existing_integrity": true,
+      "target_marker": true,
+      "application_descriptor": "8e6a88d"
+    }
+  ],
+  "positive_guards": {
+    "blank_factory_ota_metadata": true,
+    "confirmation_case_insensitive": true,
+    "enter_alone_cancels": true,
+    "invalid_confirmation_reprompts": true
+  },
+  "negative_guards": {
+    "modified_firmware": true,
+    "previous_2_8_1_firmware": true,
+    "different_target": true,
+    "other_ota_slot": true,
+    "nonempty_invalid_ota_metadata": true
+  },
+  "device_operations": 0,
+  "new_wrapper_live_tested": false
+}

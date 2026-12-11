@@ -1,0 +1,88 @@
+name: Publish verified G3 firmware
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release-assets/**'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: g3fw-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and application
+        id: verify
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, shutil, zipfile
+          root = pathlib.Path("release-assets")
+          spec = json.loads((root / "release.json").read_text())
+          tag = spec["tag"]
+          assert re.fullmatch(r"v[0-9A-Za-z.-]+", tag)
+          assert spec["prerelease"] is True
+          names = [spec["package"], spec["firmware"]]
+          for name in names:
+              assert re.fullmatch(r"[0-9A-Za-z._-]+", name)
+          dst = pathlib.Path("publish")
+          dst.mkdir()
+          package = root / names[0]
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          assert digest(package) == spec["package_sha256"], "ZIP SHA-256 mismatch"
+          allowed = {"22dbm-source.patch", "FIRMWARE-BUILD-MANIFEST.json",
+                     "FIRMWARE-VALIDATION.json", "Flash-G3.ps1",
+                     "OFFLINE-CHECKS.json", "READ-ME.txt", "Start-Updater.cmd",
+                     "binary_validation.py", "flash_g3.py", "requirements.txt",
+                     "SHA256SUMS.txt", names[1]}
+          with zipfile.ZipFile(package) as z:
+              files = {}
+              for entry in z.infolist():
+                  path = entry.filename.replace(chr(92), "/").rstrip("/")
+                  if entry.is_dir() or entry.filename.endswith(chr(92)):
+                      assert path == "g3-22dbm-usb-updater"
+                      continue
+                  parent, sep, name = path.partition("/")
+                  assert parent == "g3-22dbm-usb-updater" and sep and name in allowed and name not in files
+                  files[name] = z.read(entry)
+              assert set(files) == allowed
+          sums = {}
+          for line in files["SHA256SUMS.txt"].decode("utf-8").splitlines():
+              value, name = line.split("  ", 1)
+              assert name in allowed - {"SHA256SUMS.txt"} and name not in sums
+              assert hashlib.sha256(files[name]).hexdigest() == value
+              sums[name] = value
+          assert set(sums) == allowed - {"SHA256SUMS.txt"}
+          assert sums[names[1]] == spec["firmware_sha256"]
+          shutil.copyfile(package, dst / names[0])
+          (dst / names[1]).write_bytes(files[names[1]])
+          (dst / "SHA256SUMS.txt").write_text("".join(f"{digest(dst / name)}  {name}\n" for name in names))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"tag={tag}\n")
+          print("Package, complete internal manifest and application SHA-256 verified.")
+          PY
+      - name: Publish private-repository prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.verify.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing to replace release assets."
+            exit 0
+          fi
+          title="$(python3 -c 'import json; print(json.load(open("release-assets/release.json"))["title"])')"
+          gh release create "$TAG" publish/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --notes-file release-assets/RELEASE-NOTES.md --prerelease

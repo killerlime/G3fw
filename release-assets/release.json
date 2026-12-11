@@ -1,0 +1,9 @@
+{
+  "tag": "v2.8.3.65961e2-22dbm.1",
+  "title": "G3fw 2.8.3.65961e2 — 22 dBm chip cap / USB updater r3",
+  "package": "g3-22dbm-usb-updater-2.8.3.zip",
+  "package_sha256": "eb4b64f9b896eacd864a1a1418e5067bfce28ebcf377364971bb8378555f93e8",
+  "firmware": "firmware-station-g2-2.8.3.65961e2-22dbm.bin",
+  "firmware_sha256": "225381f7d1fd94e8eb4254b0045fc2dbda265401a9af66bd7c04080997133762",
+  "prerelease": true
+}

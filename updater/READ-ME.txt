@@ -1,0 +1,64 @@
+G3 firmware-only USB updater
+Updater revision 3: verified 2.8.3.65961e2 firmware; existing confirmation and backup behavior preserved.
+
+This package uses the verified station-g2 application built on December 4, 2026.
+Source: Meshtastic v2.8.3.65961e2 / commit 65961e2cd524f1746e855357c1991a9d3f639892.
+Only source change: station-g2 SX126X_MAX_POWER 19 -> 22.
+SHA-256: 225381f7d1fd94e8eb4254b0045fc2dbda265401a9af66bd7c04080997133762
+
+For the original B&Q G3 ESP32-S3 MCU with 16 MB flash and 8 MB PSRAM,
+already running station-g2 Meshtastic firmware. Physical G3 hardware often
+reports STATION_G2 on this MCU, as both successfully updated reference boards did.
+This is not a generic image for arbitrary ESP boards or a blank MCU.
+
+1. Extract this folder if using the ZIP.
+2. Disconnect other MCUs from this PC. Mount the MCU on its G3 with the RF
+   daughterboard and antenna attached; connect G3 PD power and MCU USB data.
+3. Pause any collector/mobile client using this board, and close other USB
+   clients. Double-click Start-Updater.cmd.
+4. Enter its COM port. Full-device backup is optional; enter N for the shorter
+   application-only backup. The updater shows the detected chip and MAC.
+5. After board checks and the backup finish, type FLASH and press Enter to apply.
+   Lowercase flash works too. Enter alone cancels; other text prompts again.
+   Keep power and USB connected until UPDATE COMPLETE.
+
+The updater checks the image hash, chip, flash/PSRAM, partition table,
+boot selection, existing application integrity and station-g2 target marker.
+It saves the current application, writes only application bytes at 0x10000,
+verifies the device digest and checks radio initialization after restart.
+The short backup usually takes 2–3 minutes; write/verify takes seconds,
+followed by 45 seconds of startup capture. A full backup adds about 18 minutes.
+
+NO reference-device configuration, identity, keys, position, channels or favorites are copied.
+Each MCU keeps its own storage. Set up the node normally in the Meshtastic app.
+If you want a fresh node, use the app's factory reset separately after flashing.
+The firmware update itself does not erase preferences or alter PA jumpers.
+
+Set the node's region and modem preset normally. To use the full new chip-drive
+cap, set transmit power to 22 dBm or higher; 30 is clamped to 22 by this build.
+A lower configured setting remains lower. This is chip drive before the G3 PA.
+The app firmware version still reads 2.8.3.65961e2; the image hash and 22 dBm
+startup output distinguish this custom build. Actual RF output is not measured.
+
+Upgrading 2.7 firmware can change node-number derivation and clear incompatible
+Bluetooth bonds; re-pair if necessary. Those are firmware upgrade behaviors.
+Application rollback alone cannot undo migrated preferences or Bluetooth bonds.
+Choose the full backup if you want exact previous per-device state recovery.
+Never restore another device's backup onto this one.
+
+Private backups and raw startup logs are saved under:
+%LOCALAPPDATA%\G3FirmwareBackups\<UTC timestamp>-<device MAC>\
+They are restricted to the Windows account and SYSTEM, outside this shared ZIP.
+
+If USB does not appear, confirm G3 PD power and the MCU's USB data port.
+For ROM download mode, hold BOOT, press/release RESET, then release BOOT.
+Unsupported hardware/layout, a different firmware target or failed validation
+stops the updater. There is no force or erase-all option.
+
+This PC already has the required flashing environment. On another Windows PC,
+install Python 3.12 or newer; the launcher creates its own local environment
+and installs the pinned dependencies from requirements.txt.
+
+The reusable updater's guards were checked offline against both saved device
+backups. A new-board live run has not yet been performed with this wrapper.
+The bundled firmware was previously verified on the compatible G3 nodes. This updated reusable wrapper has been checked offline; no device was flashed while preparing this package.

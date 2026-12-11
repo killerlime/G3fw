@@ -1,0 +1,141 @@
+{
+  "checked_utc": "2026-12-04T22:45:48.688842+00:00",
+  "all_checks_passed": true,
+  "application_file": "firmware-station-g2-2.8.3.65961e2-22dbm.bin",
+  "application_sha256": "225381f7d1fd94e8eb4254b0045fc2dbda265401a9af66bd7c04080997133762",
+  "application_bytes": 2315520,
+  "image_header": {
+    "magic": "0xe9",
+    "segments": 7,
+    "flash_mode": "DIO",
+    "flash_size": "16MB",
+    "flash_frequency_mhz": 80,
+    "entry_point": "0x40375014",
+    "chip_id": 9,
+    "hash_appended": true,
+    "app_descriptor": {
+      "secure_version": 0,
+      "version": "v2.8.3.65961e2-dirty",
+      "project_name": "firmware",
+      "time": "16:40:34",
+      "date": "Dec  4 2026",
+      "idf_version": "5.5.5",
+      "elf_sha256": "02e9f7f4261d11d73b64b1208f5d5f0d372e6e293265241c6a009472dd9a635c"
+    },
+    "application_descriptor_present": true,
+    "target_is_esp32s3": true,
+    "checksum_valid": true,
+    "appended_digest_valid": true,
+    "image_length_bytes": 2315520,
+    "trailing_bytes": 0
+  },
+  "partitions": [
+    {
+      "name": "nvs",
+      "type": 1,
+      "subtype": 2,
+      "offset": "0x9000",
+      "size": "0x5000",
+      "size_bytes": 20480,
+      "flags": 0
+    },
+    {
+      "name": "otadata",
+      "type": 1,
+      "subtype": 0,
+      "offset": "0xe000",
+      "size": "0x2000",
+      "size_bytes": 8192,
+      "flags": 0
+    },
+    {
+      "name": "app0",
+      "type": 0,
+      "subtype": 16,
+      "offset": "0x10000",
+      "size": "0x640000",
+      "size_bytes": 6553600,
+      "flags": 0
+    },
+    {
+      "name": "app1",
+      "type": 0,
+      "subtype": 17,
+      "offset": "0x650000",
+      "size": "0x640000",
+      "size_bytes": 6553600,
+      "flags": 0
+    },
+    {
+      "name": "spiffs",
+      "type": 1,
+      "subtype": 130,
+      "offset": "0xc90000",
+      "size": "0x360000",
+      "size_bytes": 3538944,
+      "flags": 0
+    },
+    {
+      "name": "coredump",
+      "type": 1,
+      "subtype": 3,
+      "offset": "0xff0000",
+      "size": "0x10000",
+      "size_bytes": 65536,
+      "flags": 0
+    }
+  ],
+  "partition_layout_matches_reference_device": true,
+  "original_full_flash_digest_verified": true,
+  "power_clamps": {
+    "reinitChip": [
+      {
+        "argument_22_verified": true,
+        "instructions": [
+          "",
+          "firmware-station-g2-2.8.3.65961e2-22dbm.elf:     file format elf32-xtensa-le",
+          "",
+          "",
+          "Disassembly of section .flash.text:",
+          "",
+          "4206e414 <SX126xInterface::reinitChip()>:",
+          "4206e414:\t00a136               \tentry\ta1, 80",
+          "4206e417:\t6b1c                \tmovi.n\ta11, 22",
+          "4206e419:\t02ad                \tmov.n\ta10, a2",
+          "4206e41b:\t201110               \tor\ta1, a1, a1",
+          "4206e41e:\tf9c925               \tcall8\t420680b0 <RadioInterface::limitPower(signed char)>",
+          "4206e421:\t01d232               \taddmi\ta3, a2, 0x100"
+        ]
+      }
+    ],
+    "programModemParams": [
+      {
+        "argument_22_verified": true,
+        "instructions": [
+          "4206e8b1:\tffa881               \tl32r\ta8, 4206e754 <SX126xInterface::init()+0x80> (400022a4 <__extendsfdf2>)",
+          "4206e8b4:\t0008e0               \tcallx8\ta8",
+          "4206e8b7:\t1129                \ts32i.n\ta2, a1, 4",
+          "4206e8b9:\tbe2782               \tl32i\ta8, a7, 0x2f8",
+          "4206e8bc:\t0aed                \tmov.n\ta14, a10",
+          "4206e8be:\t0bfd                \tmov.n\ta15, a11",
+          "4206e8c0:\tff98c1               \tl32r\ta12, 4206e720 <SX126xInterface::init()+0x4c> (3c1f79da <bell_alert+0x28182>)",
+          "4206e8c3:\tff8fb1               \tl32r\ta11, 4206e700 <SX126xInterface::init()+0x2c> (3c1d5a73 <bell_alert+0x621b>)",
+          "4206e8c6:\t0189                \ts32i.n\ta8, a1, 0",
+          "4206e8c8:\t06ad                \tmov.n\ta10, a6",
+          "4206e8ca:\tffc346               \tj\t4206e7db <SX126xInterface::programModemParams()+0x73>",
+          "4206e8cd:\t6b1c                \tmovi.n\ta11, 22",
+          "4206e8cf:\t20a770               \tor\ta10, a7, a7",
+          "4206e8d2:\t201110               \tor\ta1, a1, a1",
+          "4206e8d5:\tf97da5               \tcall8\t420680b0 <RadioInterface::limitPower(signed char)>",
+          "4206e8d8:\t8005b2               \tl8ui\ta11, a5, 128"
+        ]
+      }
+    ]
+  },
+  "power_cap_dbm": 22,
+  "fixed_position_correction": "upstream",
+  "bluetooth_nvs_length_guard": "present in upstream ESP-IDF",
+  "bluetooth_nvs_source_sha256": "6e0751b414d760caeb9eab0eb109fc706000efa87baf7c25e4b5593e87528aba",
+  "source_scope": "one constant in station-g2 variant.h",
+  "device_operations": 0
+}
